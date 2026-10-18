@@ -59,7 +59,7 @@ export const NewArrivals = ({
 
             return (
               <div
-                key={product.id}
+                key={product.id || product._id}
                 onClick={() => onSelectProduct(product)}
                 className="group relative flex flex-col bg-gradient-to-b from-[#FFFDF9] via-[#FAF6F0] to-[#F5EBE0] border border-[#D8BFA0] rounded-t-[48px] sm:rounded-t-[68px] md:rounded-t-[84px] rounded-b-xs shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
               >

@@ -7,6 +7,7 @@ const connectDB = require("./config/db");
 const productRoutes = require("./routes/products")
 const authRoutes = require("./routes/auth")
 const orderRoutes = require("./routes/orders")
+const customRequestRoutes = require("./routes/customRequest");
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use(express.json());
 app.use("/api/products", productRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/custom-requests", customRequestRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {

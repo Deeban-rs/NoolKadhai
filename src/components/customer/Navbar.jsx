@@ -9,6 +9,9 @@ export const Navbar = ({
   onOpenCart,
   onSwitchToAdmin,
   onOpenCustomModal,
+  currentUser,
+  onOpenAuth,
+  onLogout,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navLinks = [
@@ -71,7 +74,40 @@ export const Navbar = ({
           </nav>
 
           {/* Action Icons: Wishlist, Cart, Owner Portal Switch */}
-          <div className="flex items-center space-x-4 sm:space-x-6 text-[#5A171B]">
+
+          <div className="flex items-center space-x-3 sm:space-x-5 text-[#5A171B]">
+
+        {currentUser?.role === "admin" && (
+          <button
+            onClick={onSwitchToAdmin}
+              className="text-xs uppercase tracking-wider font-semibold hover:text-[#B47A24] whitespace-nowrap"
+          >
+            Admin Dashboard
+          </button>
+        )}
+
+
+  {currentUser ? (
+    <div className="flex items-center gap-2">
+      <span className="hidden md:inline text-xs font-medium">
+        Hi, {currentUser.name}
+      </span>
+
+      <button
+        onClick={onLogout}
+        className="text-xs uppercase tracking-wider hover:text-[#B47A24]"
+      >
+        Logout
+      </button>
+    </div>
+  ) : (
+    <button
+      onClick={onOpenAuth}
+      className="text-xs uppercase tracking-wider font-semibold hover:text-[#B47A24]"
+    >
+      Login
+    </button>
+  )}
             {/* Wishlist */}
             <button
               onClick={() => setActiveTab("wishlist")}

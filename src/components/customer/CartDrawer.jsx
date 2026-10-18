@@ -24,6 +24,9 @@ export const CartDrawer = ({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [address, setAddress] = useState("");
+  const [city, setCity] = useState("");
+  const [state, setState] = useState("");
+  const [postalCode, setPostalCode] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("Paid");
   const [completedOrderId, setCompletedOrderId] = useState(null);
   if (!isOpen) return null;
@@ -32,17 +35,27 @@ export const CartDrawer = ({
     0,
   );
   const formattedSubtotal = `₹${subtotal.toLocaleString("en-IN")}`;
-  const handlePlaceOrder = (e) => {
+  const handlePlaceOrder = async (e) => {
     e.preventDefault();
-    if (!name || !phone || !address) return;
-    const orderId = onCompleteCheckout({
+    if (!name.trim() || !phone.trim() || !address.trim() || !city.trim() || !state.trim() || !postalCode.trim()) return;
+    const orderId = await onCompleteCheckout({
       customerName: name,
       customerEmail:
         email || `${name.toLowerCase().replace(/\s+/g, "")}@gmail.com`,
       customerPhone: phone,
-      shippingAddress: address,
+      shippingAddress: {
+        fullName : name.trim(),
+        phone : phone.trim(),
+        addressLine1: address.trim(),
+        city : city.trim(),
+        state : state.trim(),
+        postalCode : postalCode.trim(),
+      },
       paymentMethod,
     });
+    if (!orderId) {
+      return;
+    }
     setCompletedOrderId(orderId);
   };
   const handleCloseAll = () => {
@@ -187,6 +200,54 @@ export const CartDrawer = ({
                     className="w-full bg-[#F6E9D5]/40 border border-[#D8BFA0] p-2 text-xs text-[#4A1719] focus:outline-none focus:border-[#5A171B]"
                   />
                 </div>
+
+                {/* City Field */}
+<div>
+  <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#5A171B] mb-1">
+    City *
+  </label>
+  <input
+    type="text"
+    required
+    placeholder="Enter your city"
+    value={city}
+    onChange={(e) => setCity(e.target.value)}
+    className="w-full bg-[#F6E9D5]/40 border border-[#D8BFA0] p-2 text-xs text-[#4A1719] focus:outline-none focus:border-[#5A171B]"
+  />
+</div>
+
+{/* State Field */}
+<div>
+  <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#5A171B] mb-1">
+    State *
+  </label>
+  <input
+    type="text"
+    required
+    placeholder="Enter your state"
+    value={state}
+    onChange={(e) => setState(e.target.value)}
+    className="w-full bg-[#F6E9D5]/40 border border-[#D8BFA0] p-2 text-xs text-[#4A1719] focus:outline-none focus:border-[#5A171B]"
+  />
+</div>
+
+{/* PIN Code Field */}
+<div>
+  <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#5A171B] mb-1">
+    PIN Code *
+  </label>
+  <input
+    type="text"
+    inputMode="numeric"
+    required
+    maxLength={6}
+    pattern="[0-9]{6}"
+    placeholder="Enter 6-digit PIN code"
+    value={postalCode}
+    onChange={(e) => setPostalCode(e.target.value)}
+    className="w-full bg-[#F6E9D5]/40 border border-[#D8BFA0] p-2 text-xs text-[#4A1719] focus:outline-none focus:border-[#5A171B]"
+  />
+</div>
 
                 <div>
                   <label className="block text-[11px] uppercase tracking-[0.15em] font-medium text-[#5A171B] mb-1">

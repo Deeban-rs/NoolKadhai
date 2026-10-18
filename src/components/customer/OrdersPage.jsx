@@ -184,7 +184,20 @@ export const OrdersPage = ({ orders, onExploreCollections }) => {
                     <span className="font-medium text-[#5A171B]">
                       Dispatch Address:{" "}
                     </span>
-                    <span>{order.shippingAddress}</span>
+                    <span>
+  {typeof order.shippingAddress === "string"
+    ? order.shippingAddress
+    : [
+        order.shippingAddress?.fullName,
+        order.shippingAddress?.addressLine1,
+        order.shippingAddress?.addressLine2,
+        order.shippingAddress?.city,
+        order.shippingAddress?.state,
+        order.shippingAddress?.postalCode,
+      ]
+        .filter(Boolean)
+        .join(", ")}
+</span>
                   </div>
                   <div className="font-serif italic text-[#B47A24]">
                     Payment: {order.paymentStatus}

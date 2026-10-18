@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 
 const Order = require("../models/Order");
 const Product = require("../models/Product");
-const protect = require("../middleware/auth");
+const { protect, adminOnly } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -164,5 +164,153 @@ router.get("/:id", protect, async (req, res) => {
     });
   }
 });
+
+// Admin: Get all orders
+router.get("/admin/all", protect, adminOnly, async (req, res) => {
+  try {
+    const orders = await Order.find()
+      .populate("customer", "name email phone")
+      .populate("items.product")
+      .sort({ createdAt: -1 });
+
+    res.json(orders);
+  } catch (error) {
+    console.error("Get all orders error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch all orders",
+    });
+  }
+});
+
+// Admin: Get any order
+router.get("/admin/:id", protect, adminOnly, async (req, res) => {
+  try {
+    const order = await Order.findById(req.params.id)
+      .populate("customer", "name email phone")
+      .populate("items.product");
+
+    if (!order) {
+      return res.status(404).json({
+        message: "Order not found",
+      });
+    }
+
+    res.json(order);
+  } catch (error) {
+    console.error("Get admin order error:", error);
+
+    res.status(500).json({
+      message: "Failed to fetch order",
+    });
+  }
+});
+
+// Admin: Update order status
+router.patch("/admin/:id/status", protect, adminOnly, async (req, res) => {
+  try {
+    const { orderStatus } = req.body;
+
+    const allowedStatuses = [
+      "placed",
+      "confirmed",
+      "processing",
+      "shipped",
+      "delivered",
+      "cancelled",
+    ];
+
+    if (!allowedStatuses.includes(orderStatus)) {
+      return res.status(400).json({
+        message: "Invalid order status",
+      });
+    }
+
+    const order = await Order.findByIdAndUpdate(
+      req.params.id,
+      {
+        orderStatus,
+      },
+      {
+        new: true,
+        runValidators: true,
+      }
+    )
+      .populate("customer", "name email phone")
+      .populate("items.product");
+
+    if (!order) {
+      return res.status(404).json({
+        message: "Order not found",
+      });
+    }
+
+    res.json({
+      message: "Order status updated successfully",
+      order,
+    });
+  } catch (error) {
+    console.error("Update order status error:", error);
+
+    res.status(500).json({
+      message: "Failed to update order status",
+    });
+  }
+});
+
+// Admin: Update payment status
+router.patch(
+  "/admin/:id/payment-status",
+  protect,
+  adminOnly,
+  async (req, res) => {
+    try {
+      const { paymentStatus } = req.body;
+
+      const allowedStatuses = [
+        "pending",
+        "paid",
+        "failed",
+        "refunded",
+      ];
+
+      if (!allowedStatuses.includes(paymentStatus)) {
+        return res.status(400).json({
+          message: "Invalid payment status",
+        });
+      }
+
+      const order = await Order.findByIdAndUpdate(
+        req.params.id,
+        {
+          paymentStatus,
+        },
+        {
+          new: true,
+          runValidators: true,
+        }
+      )
+        .populate("customer", "name email phone")
+        .populate("items.product");
+
+      if (!order) {
+        return res.status(404).json({
+          message: "Order not found",
+        });
+      }
+
+      res.json({
+        message: "Payment status updated successfully",
+        order,
+      });
+    } catch (error) {
+      console.error("Update payment status error:", error);
+
+      res.status(500).json({
+        message: "Failed to update payment status",
+      });
+    }
+  }
+);
 
 module.exports = router;

@@ -32,26 +32,34 @@ export const CustomizationModal = ({
       : "",
   );
   const [submittedId, setSubmittedId] = useState(null);
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!name || !phone) return;
-    const newId = onSubmitRequest({
-      name,
-      email,
-      phone,
-      dressType,
-      occasion,
-      preferredColor: preferredColor || "Custom Palette",
-      fabricPreference: fabricPreference || "Atelier Recommendation",
-      sizeMeasurements:
-        sizeMeasurements || "Will provide over phone/consultation",
-      budget,
-      referenceImage,
-      customerMessage:
-        customerMessage || "Looking for personalized tailoring consultation.",
-    });
-    setSubmittedId(newId);
-  };
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (!name.trim() || !phone.trim()) return;
+
+  const newId = await onSubmitRequest({
+    name: name.trim(),
+    email: email.trim(),
+    phone: phone.trim(),
+    dressType,
+    occasion,
+    preferredColor: preferredColor || "Custom Palette",
+    fabricPreference: fabricPreference || "Atelier Recommendation",
+    sizeMeasurements:
+      sizeMeasurements || "Will provide over phone/consultation",
+    budget,
+    referenceImage,
+    customerMessage:
+      customerMessage || "Looking for personalized tailoring consultation.",
+  });
+
+  // Show success only when the backend returns a saved request ID
+  if (!newId) return;
+
+  setSubmittedId(newId);
+};
+
   const handleResetAndClose = () => {
     setSubmittedId(null);
     onClose();
@@ -89,7 +97,7 @@ export const CustomizationModal = ({
 
             <p className="text-sm text-[#765C4D] max-w-md mx-auto leading-relaxed">
               Thank you, <strong className="text-[#5A171B]">{name}</strong>. Our
-              head atelier designer in Salem has received your requirements and
+              head atelier designer in Chennai has received your requirements and
               will reach out via WhatsApp or phone (
               <strong className="text-[#5A171B]">{phone}</strong>) within 24
               hours to discuss sketches, swatches, and measurements.
@@ -235,19 +243,22 @@ export const CustomizationModal = ({
                     onChange={(e) => setFabricPreference(e.target.value)}
                     className="w-full bg-[#F6E9D5]/40 border border-[#D8BFA0] px-3.5 py-2.5 text-xs text-[#4A1719] focus:outline-none focus:border-[#5A171B]"
                   >
-                    <option value="Pure Mulberry Raw Silk">
-                      Pure Mulberry Raw Silk
+                    <option value="Georgette">
+                      Georgette
                     </option>
-                    <option value="Handloom Kanchi Brocade">
-                      Handloom Kanchi Brocade
+                    <option value="Space Silk">
+                      Space Silk
                     </option>
-                    <option value="Pure Chanderi Silk">
-                      Pure Chanderi Silk
+                    <option value="Banarasi">
+                      Banarasi
                     </option>
-                    <option value="Micro Velvet">Plush Micro Velvet</option>
-                    <option value="Habotai & Fluid Tulle">
-                      Habotai Silk & Tulle
+                    <option value="Mysore Silk">Mysore Silk</option>
+                    <option value="Hakoba">
+                      Hakoba
                     </option>
+                    <option value="Satin">Satin</option>
+                    <option value="Organza">Organza</option>
+                    <option value="Tissue">Tissue</option>
                     <option value="Client Providing Fabric">
                       I will provide my own fabric/saree
                     </option>
