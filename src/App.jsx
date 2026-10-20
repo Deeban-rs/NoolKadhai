@@ -33,6 +33,7 @@ import { AdminCustomers } from "./components/admin/AdminCustomers";
 import { Toast } from "./components/common/Toast";
 import { Store, Menu, X } from "lucide-react";
 export default function App() {
+  const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
   const [viewMode, setViewMode] = useState("customer");
   const [products, setProducts] = useState(INITIAL_PRODUCTS);
   const [orders, setOrders] = useState(INITIAL_ORDERS);
@@ -79,7 +80,7 @@ useEffect(() => {
       if (user.role !== "admin") return;
 
       const response = await fetch(
-        "http://localhost:5000/api/custom-requests/admin/all",
+        `${API_URL}/api/custom-requests/admin/all`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -158,7 +159,7 @@ useEffect(() => {
   useEffect(() => {
   const fetchProducts = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/products");
+      const response = await fetch(`${API_URL}/api/products`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch products");
@@ -203,7 +204,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/orders/my-orders",
+        `${API_URL}/api/orders/my-orders`,
         {
           method: "GET",
           headers: {
@@ -439,7 +440,7 @@ const handleLogout = () => {
 
     const shippingAddress = orderData.shippingAddress;
 
-    const response = await fetch("http://localhost:5000/api/orders", {
+    const response = await fetch(`${API_URL}/api/orders`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -580,7 +581,7 @@ const handleLogout = () => {
 
     // Submit the request to the backend
     const response = await fetch(
-      "http://localhost:5000/api/custom-requests",
+      `${API_URL}/api/custom-requests`,
       {
         method: "POST",
         headers: {
@@ -671,7 +672,7 @@ const handleLogout = () => {
     };
 
     const response = await fetch(
-      `http://localhost:5000/api/custom-requests/admin/${requestId}/status`,
+      `${API_URL}/api/custom-requests/admin/${requestId}/status`,
       {
         method: "PATCH",
         headers: {
@@ -724,7 +725,7 @@ const handleSaveInternalNotes = async (requestId, notes) => {
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/custom-requests/admin/${requestId}/status`,
+      `${API_URL}/api/custom-requests/admin/${requestId}/status`,
       {
         method: "PATCH",
         headers: {
@@ -780,7 +781,7 @@ const handleSaveInternalNotes = async (requestId, notes) => {
   };
 const handleAddProduct = async (prod) => {
   try {
-    const response = await fetch("http://localhost:5000/api/products", {
+    const response = await fetch(`${API_URL}/api/products`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -829,7 +830,7 @@ const handleUpdateProduct = async (updated) => {
     const productId = updated._id || updated.id;
 
     const response = await fetch(
-      `http://localhost:5000/api/products/${productId}`,
+      `${API_URL}/api/products/${productId}`,
       {
         method: "PATCH",
         headers: {
@@ -891,7 +892,7 @@ const handleDeleteProduct = async (productId) => {
     const mongoId = product._id || product.id;
 
     const response = await fetch(
-      `http://localhost:5000/api/products/${mongoId}`,
+      `${API_URL}/api/products/${mongoId}`,
       {
         method: "DELETE",
       }
@@ -927,7 +928,7 @@ const handleToggleVisibility = async (productId) => {
     const newVisibility = !product.isVisible;
 
     const response = await fetch(
-      `http://localhost:5000/api/products/${mongoId}`,
+      `${API_URL}/api/products/${mongoId}`,
       {
         method: "PATCH",
         headers: {
