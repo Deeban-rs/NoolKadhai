@@ -21,7 +21,7 @@ export const AboutSection = () => {
           {/* Editorial Text */}
           <div className="lg:col-span-6 space-y-6 text-[#765C4D] leading-relaxed font-light text-base sm:text-lg">
             <p className="first-letter:text-5xl first-letter:font-serif first-letter:text-[#5A171B] first-letter:float-left first-letter:mr-3 first-letter:leading-none">
-              Born in Salem, Tamil Nadu,{" "}
+              Born in Chennai, Tamil Nadu,{" "}
               <strong className="font-serif text-[#5A171B] font-medium">
                 Nool Kadhai (நூல் கதை)
               </strong>{" "}
