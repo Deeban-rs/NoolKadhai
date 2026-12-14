@@ -8,10 +8,13 @@
         fill: #FFF8ED;
       }
       .brand-tamil-light {
-        font-family: 'Noto Serif Tamil', 'Latha', Georgia, serif;
-        font-weight: 800;
-        fill: #FFF8ED;
-      }
+                font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
+                font-weight: 700;
+                fill: #FFF8ED;
+                letter-spacing: 0;
+                word-spacing: 0;
+                font-kerning: normal;
+              }
     </style>
 
     <linearGradient id="needleGoldLight" x1="610" y1="30" x2="290" y2="340" gradientUnits="userSpaceOnUse">
@@ -93,5 +96,5 @@
   <text x="450" y="284" text-anchor="middle" class="brand-nool-light" font-size="178" letter-spacing="0.04em">NOOL</text>
 
   <!-- Wordmark 'கதை' in Ivory Tamil Serif -->
-  <text x="450" y="445" text-anchor="middle" class="brand-tamil-light" font-size="155" letter-spacing="0.02em">கதை</text>
+  <text x="450" y="445" text-anchor="middle" class="brand-tamil-light" font-size="155">கதை</text>
 </svg>

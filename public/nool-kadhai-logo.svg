@@ -7,11 +7,16 @@
         font-weight: 700;
         fill: #5C0F15;
       }
+
       .brand-tamil {
-        font-family: 'Noto Serif Tamil', 'Latha', Georgia, serif;
-        font-weight: 800;
-        fill: #5C0F15;
-      }
+  font-family: 'Noto Serif Tamil', 'Tamil Sangam MN', 'Latha', sans-serif;
+  font-weight: 700;
+  fill: #5C0F15;
+  letter-spacing: 0;
+  word-spacing: 0;
+  font-kerning: normal;
+}
+
     </style>
 
     <linearGradient id="needleGold" x1="610" y1="30" x2="290" y2="340" gradientUnits="userSpaceOnUse">
